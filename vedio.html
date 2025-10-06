@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LuxuryStay – Premium Rooms</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+      color: #333;
+      overflow-x: hidden;
+    }
+    html { scroll-behavior: smooth; }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      display: flex; justify-content: center;
+      padding: 1rem; z-index: 1000;
+      animation: slideDown 1s ease;
+    }
+    nav a {
+      margin: 0 1.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      color: #333;
+      position: relative;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #6a11cb;
+      bottom: -4px;
+      left: 0;
+      transition: width 0.3s ease-in-out;
+    }
+    nav a:hover { color: #6a11cb; }
+    nav a:hover::after { width: 100%; }
+
+    /* Header */
+    header {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+    header h1, header p {
+      position: relative;
+      z-index: 2;
+    }
+    header h1 {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+      animation: fadeInDown 1s ease-out;
+    }
+    header p {
+      font-size: 1.3rem;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: white;
+      animation: bounce 2s infinite;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    /* Main */
+    .main {
+      padding: 5rem 2rem 2rem;
+      text-align: center;
+    }
+    .main h2 {
+      font-size: 2.8rem;
+      color: #4e54c8;
+      margin-bottom: 2rem;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease;
+      animation: popIn 1s ease forwards;
+      opacity: 0;
+    }
+    .card:nth-child(1) { animation-delay: 0.3s; }
+    .card:nth-child(2) { animation-delay: 0.5s; }
+    .card:nth-child(3) { animation-delay: 0.7s; }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      color: #6a11cb;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card .btn {
+      display: inline-block;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      padding: 0.7rem 1.5rem;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+      background: #4e54c8;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-top: 4rem;
+      clip-path: ellipse(140% 100% at 50% 0%);
+    }
+
+    footer p {
+      opacity: 0.85;
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, 10px); }
+    }
+
+    @media(max-width: 600px){
+      header h1 { font-size: 2.5rem; }
+      .main h2 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <a href="#home">Home</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero Header with Room Image -->
+<header id="home">
+  <h1>LuxuryStay</h1>
+  <p>Relax in our refined rooms. Comfort, elegance, and style in every stay.</p>
+  <div class="scroll-down" onclick="document.getElementById('rooms').scrollIntoView({behavior: 'smooth'})">↓</div>
+</header>
+
+<!-- Main Room Section -->
+<section class="main" id="rooms">
+  <h2>Explore Our Rooms</h2>
+  <div class="features">
+    <div class="card">
+      <h3>🏨 Deluxe Room</h3>
+      <p>Spacious room with a king-size bed, private balcony, and stunning city views.</p>
+      <a href="Deluxe.html" class="btn">Book Now</a>
+    </div>
+    <div class="card">
+      <h3>🌅 Suite</h3>
+      <p>Luxurious suite with separate living area, jacuzzi bath, and premium amenities.</p>
+      <a href="#" class="btn">Book Now</a>
+    </div>
+    <div class="card">
+      <h3>🌿 Garden View Room</h3>
+      <p>Tranquil space overlooking lush gardens, ideal for rest and relaxation.</p>
+      <a href="#" class="btn">Book Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <p>&copy; 2025 LuxuryStay Hotel Management. Relax. Recharge. Repeat.</p>
+</footer>
+
+<script>
+  // Fade in cards on scroll
+  const cards = document.querySelectorAll(".card");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>

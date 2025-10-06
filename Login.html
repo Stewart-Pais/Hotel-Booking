@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotel Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('logbac.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      backdrop-filter: blur(3px);
+    }
+
+    .login-card {
+      background-color: rgba(0, 0, 0, 0.65);
+      padding: 40px;
+      border-radius: 12px;
+      color: #fff;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .login-card h4 {
+      font-weight: 600;
+      margin-bottom: 30px;
+      color: #ffc107;
+      text-align: center;
+    }
+
+    .form-control {
+      background-color: #f8f9fa;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .btn-login {
+      background-color: #ffc107;
+      border: none;
+      font-weight: 600;
+    }
+
+    .btn-login:hover {
+      background-color: #e0a800;
+    }
+
+    .hotel-logo {
+      height: 100px;
+      margin-bottom: 40px;
+    }
+
+    .register-link {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+
+    .register-link a {
+      background-color: #ffc107;
+      color: #000;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .register-link a:hover {
+      background-color: #e0a800;
+      color: #000;
+    }
+
+  </style>
+</head>
+<body>
+    <!-- Register Button (Stays Sharp) -->
+  <div class="register-link">
+    <a href="/Registration">Register Now</a>
+  </div>
+
+  <div class="login-container">
+    <!-- Logo -->
+    <img src="hotel_logo.png" alt="Hotel Logo" class="hotel-logo">
+
+    <!-- Login Card -->
+    <form action="/LoginValidation" method="POST" class="login-card">
+      <h4>Welcome to The Golden Stay Hotel</h4>
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+
+      <button type="submit" class="btn btn-login w-100">Login</button>
+    </form>
+  </div>
+
+</body>
+</html>
